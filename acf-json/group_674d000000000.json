@@ -1,0 +1,94 @@
+{
+    "key": "group_674d000000000",
+    "title": "Project gegevens",
+    "fields": [
+        {
+            "key": "field_674d000001",
+            "label": "Projectgegevens",
+            "name": "details",
+            "type": "group",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_674d000002",
+                    "label": "Diensten",
+                    "name": "services",
+                    "type": "relationship",
+                    "instructions": "Voor het filter op het projectenoverzicht.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "50",
+                        "class": "",
+                        "id": ""
+                    },
+                    "post_type": [
+                        "oplossingen"
+                    ],
+                    "filters": [
+                        "search"
+                    ],
+                    "return_format": "id",
+                    "min": 0,
+                    "max": 0,
+                    "elements": ""
+                },
+                {
+                    "key": "field_674d000003",
+                    "label": "Plaats",
+                    "name": "location",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    }
+                },
+                {
+                    "key": "field_674d000004",
+                    "label": "Jaar",
+                    "name": "year",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    }
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "project"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1795170529
+}

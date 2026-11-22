@@ -16,6 +16,12 @@
 // --- COMPONENTS
 @import "components/blocks";
 @import "components/buttons";
+@import "components/contacts";
+@import "components/round-button";
+@import "components/page-hero";
+@import "components/filter";
+@import "components/projects";
+@import "components/services";
 
 // --- LAYOUT
 @import "layout/header";
@@ -27,5 +33,6 @@
 // --- PAGES
 @import "pages/home";
 @import "pages/news";
+@import "pages/projects";
 @import "pages/contact";
 @import "pages/builder";

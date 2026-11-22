@@ -1,0 +1,81 @@
+// Projectenslider (home, contact)
+.projects {
+    padding: 52px 0 60px;
+
+    &__eyebrow {
+        margin-bottom: 12px;
+        color: $secondary;
+    }
+
+    &__nav {
+        gap: 12px;
+    }
+
+    &__count {
+        margin-right: 18px;
+        color: $secondary;
+    }
+
+    // Slides lopen rechts door tot de rand van het scherm
+    &__slider {
+        margin-top: 28px;
+        overflow: visible;
+    }
+
+    &__slide {
+        width: 380px;
+        @include media-breakpoint-down(md) {
+            width: 80%;
+        }
+    }
+
+    &__footer {
+        gap: 32px;
+        margin-top: 32px;
+    }
+
+    &__progress {
+        height: 1px;
+        background-color: rgba($primary, .12);
+        span {
+            display: block;
+            width: 0;
+            height: 100%;
+            background-color: $red;
+            transition: width .4s ease;
+        }
+    }
+
+    // Donkere variant (contact)
+    &--dark {
+        padding: 70px 0 78px;
+        background-color: #1d1e1f;
+
+        .projects__eyebrow,
+        .projects__count {
+            color: rgba($white, .55);
+        }
+
+        .round-button:not(.round-button--red) {
+            color: $white;
+            border-color: rgba($white, .6);
+            &:hover {
+                color: $primary;
+                background-color: $white;
+            }
+        }
+
+        .projects__progress {
+            background-color: rgba($white, .15);
+        }
+
+        .block-project,
+        .link-arrow {
+            color: $white;
+        }
+
+        .link-arrow {
+            border-color: rgba($white, .4);
+        }
+    }
+}

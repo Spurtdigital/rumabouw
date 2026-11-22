@@ -27,6 +27,10 @@ add_filter( 'use_widgets_block_editor', '__return_false' );
 add_filter( 'style_loader_src', 'creators_remove_ver', 9999 );
 add_filter( 'script_loader_src', 'creators_remove_ver', 9999 );
 function creators_remove_ver( $src ) {
+	// Thema-builds houden hun versie (bestandsdatum) voor cache-busting.
+	if ( strpos( $src, CREATORS_THEME_URI . '/dist/' ) === 0 ) {
+		return $src;
+	}
 	return ( strpos( $src, 'ver=' ) ) ? remove_query_arg( 'ver', $src ) : $src;
 }
 

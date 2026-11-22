@@ -12,27 +12,24 @@
     width: 100vw;
     z-index: 8000;
     &__inner {
-        max-height: 100%;
+        max-height: calc(100vh - 180px);
         overflow: auto;
-        padding: 200px 0 0 0;
-        .nav-bar__menu{
+        padding: 117px 0 0; // headerhoogte (77px) + 40px
+        .nav-bar__menu {
             display: block;
-            li{
-                padding: 10px 0;
-                &:not(:last-child){
-                    border-bottom: 1px solid darken($secondary, 5%);
-                    line-height: 30px;
+            li {
+                padding: 8px 0;
+                &:not(:last-child) {
+                    border-bottom: 1px solid rgba($white, .12);
                 }
-                a{
-                    color:white;
-                    transition: all .2s ease;
-                    font-size: 1.2rem;
-                    &:hover{
-                        text-decoration: none;
-                        color: darken($secondary, 15%);
+                a {
+                    font-size: 1.125rem;
+                    color: $white;
+                    transition: color .2s ease;
+                    &:hover {
+                        color: $red;
                     }
                 }
-                
             }
         }
     }

@@ -1,0 +1,46 @@
+// Filterbalk voor overzichten (nieuws, projecten)
+.filter {
+    &__bar {
+        gap: 16px;
+    }
+
+    &__buttons {
+        gap: 8px;
+    }
+
+    &__button {
+        padding: 8px 16px;
+        color: $primary;
+        background-color: $gray-100;
+        border: 1px solid transparent;
+        border-radius: 50rem;
+        transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+        &:hover {
+            border-color: rgba($primary, .2);
+        }
+        &.is-active {
+            color: $white;
+            background-color: $primary;
+        }
+    }
+
+    &__count {
+        letter-spacing: .06em;
+        color: $secondary;
+    }
+
+    &__empty {
+        margin-top: 48px;
+        color: $secondary;
+    }
+
+    &__more {
+        margin-top: 56px;
+    }
+}
+
+// Verborgen door filter of "meer laden"
+.js-filter-item.is-hidden,
+.js-filter [hidden] {
+    display: none !important;
+}

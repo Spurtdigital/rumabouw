@@ -1,56 +1,127 @@
-<footer class="footer">
+<?php
+$cta      = get_field( 'footer_cta', 'option' ) ?: [];
+$footer   = get_field( 'footer', 'option' ) ?: [];
+$contacts = get_field( 'contacts', 'option' ) ?: [];
+?>
+<section class="footer-cta bg-light text-primary">
     <div class="container">
-        <div class="row">
-            <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6">
-                <div class="footer__logo mb-3 order-1"></div>
-                <ul class="footer__menu">
-                    <li><?php the_field( 'straatnaam', 'options' ); ?></li>
-                    <li><?php the_field( 'postcode', 'options' ); ?> <?php the_field( 'plaats', 'options' ); ?></li>
-                </ul>
-                <ul class="footer__menu">
-                    <?php if ( have_rows( 'contact_telefoonnummers', 'options' ) ) : while ( have_rows( 'contact_telefoonnummers', 'options' ) ) : the_row(); ?>
-                        <li><span class="me-1">T.</span><a href="tel:<?php the_sub_field( 'telefoonnummer', 'options' ); ?>"><?php the_sub_field( 'telefoonnummer', 'options' ); ?></a> <small><?php the_sub_field( 'label' ); ?></small></li>
-                    <?php endwhile; endif; ?>
-                    <li><span class="me-1">M.</span><a href="mailto:<?php the_field( 'mailadres', 'options' ); ?>"><?php the_field( 'mailadres', 'options' ); ?></a></li>
-                </ul>
-                <div class="footer__social">
-                    <small class="d-block mt-1 fw-semibold">Volg ons op:</small>
-                    <?php do_action( 'spurt_social' ); ?>
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-9">
+                <h2 class="footer-cta__title display-5 mb-0"><?php echo wp_kses( $cta['title'] ?? '' ?: __( 'Benieuwd geworden?<br>Neem contact !', 'creators' ), [ 'br' => [] ] ); ?></h2>
+            </div>
+            <div class="col-lg-3">
+                <div>
+                    <div class="mb-3">
+                        <?php get_template_part( 'template-parts/components/component', 'contacts', [ 'text' => $cta['text'] ?? '' ] ); ?>
+                    </div>
+                    <?php if ( ! empty( $cta['button']['url'] ) ) : ?>
+                        <a href="<?php echo esc_url( $cta['button']['url'] ); ?>" class="btn btn-danger" target="<?php echo esc_attr( $cta['button']['target'] ?: '_self' ); ?>">
+                            <?php echo esc_html( $cta['button']['title'] ); ?>
+                        </a>
+                    <?php endif; ?>
                 </div>
             </div>
-            <div class="col-xl-6 col-lg-12 mt-5 order-3 order-lg-3 order-xl-2">
-                <h5 class="display-4 mb-4"><?php the_field( 'diensten_menu_titel', 'options' ); ?></h5>
-                <ul class="footer__menu footer__menu--two">
-                    <?php $solutions_query = new WP_Query( [
-                        'post_type'      => 'oplossingen',
-                        'posts_per_page' => -1,
-                    ] ); ?>
+        </div>
+    </div>
+</section>
 
-                    <?php while ( $solutions_query->have_posts() ) : $solutions_query->the_post(); ?>
-                        <li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
-                    <?php endwhile; wp_reset_postdata(); ?>
-                </ul>
+<footer class="footer text-white">
+    <div class="container">
+        <div class="footer__columns row gy-lg-5">
+            <div class="footer__column footer__column--about col-lg-12">
+                <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="footer__logo" aria-label="Ruma Bouw"></a>
+                <p class="footer__text"><?php echo esc_html( $footer['text'] ?? '' ); ?></p>
+                <?php if ( ! empty( $footer['hours'] ) ) : ?>
+                    <span class="footer__label d-block font-monospace small text-uppercase"><?php echo esc_html( $footer['hours_title'] ?? '' ?: __( 'Openingstijden', 'creators' ) ); ?></span>
+                    <ul class="footer__hours list-unstyled mb-0">
+                        <?php foreach ( $footer['hours'] as $row ) : ?>
+                            <li><?php echo esc_html( trim( ( $row['day'] ?? '' ) . ' ' . ( $row['time'] ?? '' ) ) ); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
             </div>
-            <div class="col-xl-3 col-lg-6 col-md-6 col-sm-6 mt-5 order-2 order-lg-2 order-xl-4">
-                <h5 class="display-4 mb-4"><?php the_field( 'openingtijden_titel', 'options' ); ?></h5>
-                <dl class="footer__times clearfix">
-                    <?php if ( have_rows( 'openingstijden', 'options' ) ) : while ( have_rows( 'openingstijden', 'options' ) ) : the_row(); ?>
-                        <dt class="fw-normal"><?php the_sub_field( 'dag' ); ?></dt><dd class="fw-normal"><?php the_sub_field( 'tijd' ); ?></dd>
-                    <?php endwhile; endif; ?>
-                </dl>
+            <div class="footer__column footer__column--services col-lg-3">
+                <button type="button" class="footer__label footer__toggle d-flex align-items-center justify-content-between w-100 font-monospace small text-uppercase js-footer-toggle" aria-expanded="false">
+                    <?php echo esc_html( $footer['services_title'] ?? '' ?: __( 'Diensten', 'creators' ) ); ?>
+                    <span class="footer__icon" aria-hidden="true"></span>
+                </button>
+                <div class="footer__collapse">
+                    <div class="footer__inner">
+                        <ul class="footer__menu">
+                            <?php $solutions_query = new WP_Query( [
+                                'post_type'      => 'oplossingen',
+                                'posts_per_page' => -1,
+                                'no_found_rows'  => true,
+                            ] ); ?>
+                            <?php while ( $solutions_query->have_posts() ) : $solutions_query->the_post(); ?>
+                                <li><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></li>
+                            <?php endwhile; wp_reset_postdata(); ?>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__column footer__column--menu col-lg-3">
+                <button type="button" class="footer__label footer__toggle d-flex align-items-center justify-content-between w-100 font-monospace small text-uppercase js-footer-toggle" aria-expanded="false">
+                    <?php echo esc_html( $footer['menu_title'] ?? '' ?: 'Ruma' ); ?>
+                    <span class="footer__icon" aria-hidden="true"></span>
+                </button>
+                <div class="footer__collapse">
+                    <div class="footer__inner">
+                        <?php creators_footer_menu(); ?>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__column footer__column--info col-lg-3">
+                <button type="button" class="footer__label footer__toggle d-flex align-items-center justify-content-between w-100 font-monospace small text-uppercase js-footer-toggle" aria-expanded="false">
+                    <?php echo esc_html( $footer['info_title'] ?? '' ?: __( 'Informatie', 'creators' ) ); ?>
+                    <span class="footer__icon" aria-hidden="true"></span>
+                </button>
+                <div class="footer__collapse">
+                    <div class="footer__inner">
+                        <?php creators_footer_menu_2(); ?>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__column footer__column--contact col-lg-3">
+                <button type="button" class="footer__label footer__toggle d-flex align-items-center justify-content-between w-100 font-monospace small text-uppercase js-footer-toggle" aria-expanded="false">
+                    <?php echo esc_html( $footer['contact_title'] ?? '' ?: __( 'Contact', 'creators' ) ); ?>
+                    <span class="footer__icon" aria-hidden="true"></span>
+                </button>
+                <div class="footer__collapse">
+                    <div class="footer__inner">
+                        <ul class="footer__menu">
+                            <?php foreach ( $contacts as $row ) : if ( empty( $row['phone'] ) ) continue; ?>
+                                <li><a href="<?php echo esc_attr( creators_tel( $row['phone'] ) ); ?>"><?php echo esc_html( trim( ( $row['name'] ?? '' ) . ' ' . $row['phone'] ) ); ?></a></li>
+                            <?php endforeach; ?>
+                            <?php if ( $email = get_field( 'company', 'option' )['email'] ?? '' ) : ?>
+                                <li><a href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>"><?php echo esc_html( antispambot( $email ) ); ?></a></li>
+                            <?php endif; ?>
+                        </ul>
+                        <address class="footer__address">
+                            <?php echo creators_address(); ?>
+                        </address>
+                        <div class="footer__social">
+                            <?php do_action( 'spurt_social' ); ?>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="row d-flex justify-content-between align-items-center mt-10 mb-3">
-            <div class="col-xl-6 col-lg-12 d-md-flex align-items-center">
-                <span><?php the_field( 'aangesloten_bij_tekst', 'options' ); ?></span>
-                <ul class="footer__bottommenu d-flex align-items-center mt-2 mt-md-0">
-                    <?php if ( have_rows( 'logos', 'options' ) ) : while ( have_rows( 'logos', 'options' ) ) : the_row(); $footer_logo = get_sub_field( 'logo' ); ?>
-                        <li><div class="footer__img" style="background-image:url('<?php echo esc_url( spurt_image( $footer_logo['url'] ?? '', 100, 100 ) ); ?>')"></div></li>
-                    <?php endwhile; endif; ?>
-                </ul>
+
+        <div class="footer__bottom row align-items-center gy-3 gy-md-0">
+            <div class="col-md-4">
+                <span class="small"><?php echo esc_html( $footer['logos_text'] ?? '' ?: __( 'Wij zijn aangesloten bij', 'creators' ) ); ?></span>
             </div>
-            <div class="col-xl-6 col-lg-12 text-start text-xl-end d-md-flex justify-content-start justify-content-xl-end mt-3 mt-xl-0 clearfix">
-                <?php creators_privacy_menu(); ?>
+            <div class="col-md-4">
+                <?php if ( ! empty( $footer['logos'] ) ) : ?>
+                    <ul class="footer__logos list-unstyled d-flex justify-content-md-center align-items-center mb-0">
+                        <?php foreach ( $footer['logos'] as $row ) : ?>
+                            <li><?php echo wp_get_attachment_image( $row['image'] ?? 0, 'full', false, [ 'class' => 'footer__image' ] ); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
+            </div>
+            <div class="col-md-4 d-flex justify-content-md-end">
                 <?php do_action( 'spurt_branding' ); ?>
             </div>
         </div>

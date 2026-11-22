@@ -12,6 +12,11 @@ const purgeCssPlugin = purgecss({
     safelist: {
         standard: [
             /^btn-/,
+            /^page-hero/,
+            /^builder-/,
+            "img",
+            "video",
+            "iframe",
             /^href/,
             /^is-/,
             /^has-/,

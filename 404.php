@@ -1,10 +1,26 @@
 <?php get_header(); ?>
 
-<section>
-    <div class="container">
-        <h1 class="display-2"><?php _e('Sorry, we kunnen deze pagina niet meer vinden', 'creators'); ?></h1>
-        <p><?php echo sprintf(__('We hebben ons best gedaan, maar het lijkt erop dat deze pagina niet (meer) bestaat of misschien verhuisd is. Je kunt natuurlijk altijd naar de <a href="%s">homepage</a>.', 'creators'), home_url()); ?></p>
-    </div>
-</section>
+<?php
+get_template_part( 'template-parts/components/component', 'page-hero', [
+    'eyebrow'  => __( 'Foutcode 404', 'creators' ),
+    'title'    => __( 'Deze pagina bestaat niet (meer)', 'creators' ),
+    'text'     => __( 'Misschien is de pagina verhuisd of klopt de link niet helemaal. Geen zorgen: hieronder vind je de weg terug, of neem direct contact met ons op.', 'creators' ),
+    'image'    => 0,
+    'buttons'  => [
+        [ 'title' => __( 'Naar de homepage', 'creators' ), 'url' => home_url( '/' ), 'target' => '' ],
+        [ 'title' => __( 'Bekijk projecten', 'creators' ), 'url' => get_post_type_archive_link( 'project' ) ?: home_url( '/projecten/' ), 'target' => '' ],
+    ],
+    'contacts' => true,
+] );
+?>
+
+<?php
+get_template_part( 'template-parts/components/component', 'services', [
+    'eyebrow' => __( 'Verder kijken', 'creators' ),
+    'title'   => __( 'Misschien zoek je dit', 'creators' ),
+    'link'    => [ 'title' => __( 'Alle diensten', 'creators' ), 'url' => home_url( '/oplossingen/' ), 'target' => '' ],
+    'class'   => 'services--page',
+] );
+?>
 
 <?php get_footer(); ?>

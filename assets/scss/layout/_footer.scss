@@ -1,112 +1,217 @@
-.footer{
-    margin: 10px;
-    background-color: $gray-100;
-    padding: 150px 0 25px 0;
-    @include media-breakpoint-down(xl){
-        padding: 100px 0 25px 0;
+// Contactblok boven de footer
+.footer-cta {
+    padding: 58px 0 60px;
+    @include media-breakpoint-down(lg) {
+        padding: 48px 0;
     }
-    &__logo{
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-image: url(../../images/rumabouw.svg);
-        width: 200px;
-        height: 85px;
-        content:'';
+
+    &__title {
+        line-height: 1.1;
+    }
+}
+
+.footer {
+    padding: 103px 0 77px;
+    background-color: #1d1e1f;
+    @include media-breakpoint-down(lg) {
+        padding: 72px 0 56px;
+    }
+
+    a {
+        color: $white;
+        text-decoration: none;
+        transition: color .3s ease;
+        &:hover {
+            color: $red;
+        }
+    }
+
+    // Kolombreedtes volgens ontwerp
+    &__column {
+        @include media-breakpoint-up(xl) {
+            &--about    { width: 26.06%; }
+            &--services { width: 25.98%; }
+            &--menu     { width: 17.32%; }
+            &--info     { width: 17.24%; }
+            &--contact  { width: 13.4%; }
+        }
+        // Mobiel: ruimte onder het logo-blok
+        @include media-breakpoint-down(lg) {
+            &--about {
+                margin-bottom: 32px;
+            }
+        }
+    }
+
+    &__logo {
         display: block;
-        @include media-breakpoint-down(lg){
-            width: 190px;
+        width: 135px;
+        height: 59px;
+        margin-bottom: 21px;
+        background: url(../../images/rumabouw-white.svg) no-repeat left center / contain;
+    }
+
+    &__text,
+    &__address,
+    &__hours {
+        color: rgba($white, .75);
+    }
+
+    &__text {
+        max-width: 280px;
+        margin-bottom: 21px;
+        line-height: 1.7;
+    }
+
+    &__label {
+        letter-spacing: .04em;
+        color: rgba($white, .55);
+    }
+
+    // Kolomtitel: op mobiel een uitklapknop met +/−, op desktop een gewoon label
+    &__toggle {
+        padding: 0;
+        text-align: left;
+        background: none;
+        border: 0;
+        @include media-breakpoint-up(lg) {
+            margin-bottom: 16px;
+            pointer-events: none;
         }
-        @include media-breakpoint-down(md){
-            width: 150px;
-            height: 65px;
+        @include media-breakpoint-down(lg) {
+            padding: 18px 0;
+            color: $white;
+            border-top: 1px solid rgba($white, .15);
         }
     }
-    &__menu{
+
+    &__icon {
+        position: relative;
+        flex-shrink: 0;
+        width: 12px;
+        height: 12px;
+        @include media-breakpoint-up(lg) {
+            display: none;
+        }
+        &:before,
+        &:after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: currentColor;
+            transition: transform .3s ease;
+        }
+        // Verticale streep van de +, verdwijnt bij open (−)
+        &:after {
+            transform: rotate(90deg);
+        }
+        .is-open &:after {
+            transform: rotate(90deg) scaleX(0);
+        }
+    }
+
+    // Uitklappen met CSS: grid-rij van 0fr naar 1fr
+    &__collapse {
+        @include media-breakpoint-down(lg) {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .35s ease;
+            .is-open & {
+                grid-template-rows: 1fr;
+            }
+        }
+    }
+
+    &__inner {
+        @include media-breakpoint-down(lg) {
+            overflow: hidden;
+            min-height: 0;
+            > :last-child {
+                margin-bottom: 24px;
+            }
+        }
+    }
+
+    &__hours {
+        margin-top: 12px;
+        line-height: 1.6;
+    }
+
+    &__menu {
         padding: 0;
         margin: 0;
         list-style: none;
-        &--two{
-            columns: 2;
-            @include media-breakpoint-down(sm){
-                columns: 1;
-            }
-        }
-        li{
-            line-height: 35px;
+        li:not(:last-child) {
+            margin-bottom: 8px;
         }
     }
-    &__bottommenu{
-        padding: 0;
-        margin: 0;
-        list-style: none;
-        li{
-            &:not(:last-child){
-                margin-right: 30px;
-            }
-        } 
+
+    &__column--contact &__menu {
+        white-space: nowrap;
     }
-    &__img{
-        content:'';
-        height: 65px;
-        width: 125px;
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-position: center center;
+
+    &__address {
+        margin: 12px 0 28px;
+        font-style: normal;
+        line-height: 1.6;
     }
-    &__times{
-        dt,dd{
-            float:left;
-        }
-        dt{
-            width: 130px;
-        }
-        dd{
-            width: calc(100% - 130px);
-            text-align: right;
-        }
-    }
-    &__privacy{
-        padding: 0;
-        margin: 0;
-        list-style: none;
-        width: 100%;
-        li{
-            &:not(:last-child){
-                margin-right: 30px;
-            }
-        }
-    }
-    &__social{
-        ul{
+
+    &__social {
+        .spurt-social {
+            display: flex;
+            gap: 12px;
             padding: 0;
             margin: 0;
             list-style: none;
-            li{
-                a{
-                    transition: color .3s ease;
-                    &:hover{
-                        color: $red;
-                    }
-                }
-            }
-            span:not(.screen-reader-text){
-                display: none;
-            }
+            font-size: 18px;
+            line-height: 1;
         }
     }
-    .spurt-logo{
+
+    // Lijn even breed als de kolominhoud (een .row loopt door tot in de gutter)
+    &__bottom {
+        position: relative;
+        margin-top: 42px;
+        padding-top: 23px;
+        &:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: calc(var(--#{$prefix}gutter-x) * .5);
+            left: calc(var(--#{$prefix}gutter-x) * .5);
+            height: 1px;
+            background-color: rgba($white, .15);
+        }
+        // Mobiel: deze lijn sluit de uitklapmenu's direct af
+        @include media-breakpoint-down(lg) {
+            margin-top: 0;
+            padding-top: 12px;
+        }
+    }
+
+    &__logos {
+        gap: 19px;
+    }
+
+    &__image {
         display: block;
-        float: right;
-        @include media-breakpoint-down(md){
-            float: left;
-        }
-        @include media-breakpoint-down(sm){
-            margin: 20px auto 0 auto;
-            text-align: center;
-            display: block;
-        }
-        svg{
-            width: 75px;
+        width: auto;
+        max-width: 110px;
+        height: 39px;
+        object-fit: contain;
+        // Logo's wit weergeven op de donkere achtergrond
+        filter: brightness(0) invert(1);
+    }
+
+    .spurt-logo {
+        display: block;
+        svg {
+            width: 84px;
+            height: auto;
+            fill: rgba($white, .55);
         }
     }
 }

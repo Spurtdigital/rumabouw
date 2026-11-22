@@ -1,132 +1,141 @@
-.nav-bar{
+.nav-bar {
     position: fixed;
     z-index: 9000;
-    padding: 25px 0;
     width: 100%;
-    box-shadow: 0 0 50px rgba(0,0,0,0.05);
-    background-color: white;
-    transition: padding .3s ease;
-    @include media-breakpoint-down(xl){
-        padding: 20px 0;
+    padding: 20px 0;
+    background-color: $white;
+    transition: padding .35s ease, box-shadow .35s ease;
+    @include media-breakpoint-down(lg) {
+        padding: 18px 0;
     }
-    @include media-breakpoint-down(lg){
-        padding: 0;
+    @include media-breakpoint-down(sm) {
+        padding: 16px 0;
     }
-    &--fixed{
-        padding: 15px 0;
-        @include media-breakpoint-down(xl){
+
+    // Na scrollen: compacter met subtiele schaduw
+    &--fixed {
+        padding: 12px 0;
+        box-shadow: 0 0 40px rgba($black, .06);
+        @include media-breakpoint-down(lg) {
             padding: 10px 0;
         }
-        @include media-breakpoint-down(lg){
-            padding: 0;
-        }
-        .nav-bar__logo{
-            height: 75px;
-            @include media-breakpoint-down(xl){
-                height: 70px;
+        .nav-bar__logo {
+            width: 121px;
+            height: 53px;
+            @include media-breakpoint-down(sm) {
+                width: 90px;
+                height: 39px;
             }
         }
     }
-    +section{
-        margin-top: 135px!important;
-        @include media-breakpoint-down(xl){
-            margin-top: 90px!important;
+
+    // Ruimte voor de header in de beginstand
+    + section {
+        margin-top: 99px !important;
+        @include media-breakpoint-down(lg) {
+            margin-top: 89px !important;
+        }
+        @include media-breakpoint-down(sm) {
+            margin-top: 76px !important;
         }
     }
-    &__left{}
-    &__right{}
-    &__logo{
-        // background-color: $gray-100;
-        background-size: contain;
-        background-repeat: no-repeat;
-        background-image: url(../../images/rumabouw.svg);
-        width: 200px;
-        height: 85px;
-        content:'';
+
+    &__logo {
         display: block;
-        transition: all .3s ease;
-        @include media-breakpoint-down(xl){
-            width: 190px;
-            height: 75px;
+        width: 136px;
+        height: 59px;
+        background: url(../../images/rumabouw.svg) no-repeat left center / contain;
+        transition: width .35s ease, height .35s ease;
+        @include media-breakpoint-down(lg) {
+            width: 121px;
+            height: 53px;
         }
-        @include media-breakpoint-down(md){
-            width: 150px;
-            height: 65px;
+        @include media-breakpoint-down(sm) {
+            width: 100px;
+            height: 44px;
+        }
+        @media (max-width: 374.98px) {
+            width: 90px;
         }
     }
-    &__menu{
+
+    &__inner {
+        gap: 32px;
+        @include media-breakpoint-down(sm) {
+            gap: 16px;
+        }
+        @media (max-width: 374.98px) {
+            gap: 8px;
+        }
+    }
+
+    // Kennismakingsknop blijft altijd zichtbaar en schaalt mee
+    &__button {
+        @media (max-width: 399.98px) {
+            padding: 8px 14px;
+            &:after {
+                display: none;
+            }
+        }
+        @media (max-width: 374.98px) {
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+        @media (max-width: 339.98px) {
+            font-size: 12px;
+        }
+    }
+
+    &__menu {
+        gap: 44px;
         padding: 0;
         margin: 0;
         list-style: none;
-        @include media-breakpoint-down(lg){
+        @include media-breakpoint-down(xl) {
+            gap: 32px;
+        }
+        @include media-breakpoint-down(lg) {
             display: none;
         }
-        li{
-            &:not(:last-child){
-                margin-right: 50px;
-                @include media-breakpoint-down(xl){
-                    margin-right: 35px;
-                }
-            }
-            &.current-menu-item{
-                position: relative;
-                &:after{
-                    position: absolute;
-                    background-image: url(../../images/arrowdown.svg);
-                    background-size: contain;
-                    background-repeat: no-repeat;
-                    background-position: center center;
-                    bottom: -12px;
-                    height: 12px;
-                    width: 12px;
-                    content:'';
-                    left:50%;
-                    transform: translateX(-50%);
-                    // background-color: #EB303A;
-                    @include media-breakpoint-down(lg){
-                        display: none;
-                    }
-                }
-            }
-            a{
-                text-decoration: none;
-                color:$primary;
-                font-size: 18px;
-                transition: all .2s ease;
-                &:hover{
-                    color: darken($primary,10%);
-                }
+        a {
+            font-size: .875rem; // 14px
+            color: $primary;
+            text-decoration: none;
+            transition: color .2s ease;
+            &:hover {
+                color: $red;
             }
         }
+        .current-menu-item > a,
+        .current-menu-ancestor > a,
+        .current_page_parent > a {
+            color: $red;
+        }
     }
-    
 }
 
 .nav-toggle {
-    @include font-size(15);
-    color: $primary;
-    background-color: $primary;
-    border: 0;
-    cursor: pointer;
-    height: 90px; 
-    padding: 0 35px;
     display: none;
-    float: right;
-    line-height: 90px;
-    text-align: center;
+    width: 41px;
+    height: 41px;
+    padding: 0;
+    border: 0;
+    background-color: $primary;
+    cursor: pointer;
     @include media-breakpoint-down(lg) {
-        display: block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
-    &:hover {
-        color: white;
-        text-decoration: none;
+    @media (max-width: 374.98px) {
+        width: 36px;
+        height: 36px;
     }
     &__icon {
         display: inline-block;
-        height: 20px;
         position: relative;
-        top: 6px;
         width: 20px;
+        height: 20px;
         span {
             display: block;
             width: 20px;

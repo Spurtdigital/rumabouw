@@ -1,1 +1,17 @@
-// News / archive page styles
+// Nieuwsoverzicht
+.news {
+    padding: 56px 0 104px;
+    @include media-breakpoint-down(lg) {
+        padding: 40px 0 72px;
+    }
+
+    &__featured {
+        margin-top: 48px;
+        padding-bottom: 56px;
+        border-bottom: 1px solid $gray-300;
+    }
+
+    &__grid {
+        margin-top: 24px;
+    }
+}

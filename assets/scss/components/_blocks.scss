@@ -1,77 +1,190 @@
 .block {
-    &-project {
-        position: relative;
-        padding-bottom: 75%;
-        display: block;
-        text-decoration: none;
+    // Label linksboven op kaartfoto's (nieuws: categorie, projecten: plaats)
+    &-label {
+        top: 14px;
+        left: 14px;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 26px;
+        padding: 0 12px 0 10px;
+        font-size: 11px;
+        line-height: 1;
+        letter-spacing: .08em;
+        color: $primary;
+        background-color: rgba($white, .92);
+        backdrop-filter: blur(6px);
+        border-radius: 8px;
 
-        @include media-breakpoint-down(lg) {
-            padding-bottom: 67%;
-        }
-
-        @include media-breakpoint-down(md) {
-            padding-bottom: 50%;
-        }
-
-        &:hover {
-            .block-project__image {
-                transform: scale(1.1);
-            }
-        }
-
-        &__media {
-            overflow: hidden;
-            position: absolute;
-            top: 0;
-            left: 0;
-            height: 100%;
-            width: 100%;
+        // Klein bolletje als accent
+        &:before {
             content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: $red;
         }
 
-        &__image {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-size: cover;
-            background-repeat: no-repeat;
-            content: '';
-            transition: all 2s ease;
-
-            &:after {
-                content: '';
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                height: 100%;
-                width: 100%;
-                background: linear-gradient(0deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%);
-                mix-blend-mode: multiply;
-                opacity: .4;
-            }
-        }
-
-        &__content {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            width: calc(100% - 80px);
-
-            @include media-breakpoint-down(md) {
-                bottom: 0;
-            }
-
-            .display-3 {
-                @include dot-this(2, map_get($display-font-sizes, 3), $headings-line-height);
+        &--highlight {
+            color: $white;
+            background-color: $red;
+            &:before {
+                background-color: $white;
             }
         }
     }
 
-    &-project-wide {
-        .block-project {
-            padding-bottom: 50%;
+    // Projectkaart (projecten, diensten, pagina's)
+    &-project {
+        color: $primary;
+        text-decoration: none;
+
+        &__media {
+            aspect-ratio: 380 / 455;
+            border-radius: 8px;
+            background-color: $gray-200;
+        }
+
+        &__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+
+        &:hover &__image {
+            transform: scale(1.04);
+        }
+
+        &__title {
+            margin-top: 16px;
+            i {
+                flex-shrink: 0;
+                color: $red;
+                transition: transform .3s ease;
+            }
+        }
+
+        &:hover &__title i {
+            transform: translateX(4px);
+        }
+
+    }
+
+    // Nieuwskaart
+    &-post {
+        color: $primary;
+
+        &__media {
+            aspect-ratio: 3 / 2;
+            border-radius: 8px;
+            background-color: $gray-200;
+        }
+
+        &__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+
+        &:hover &__image {
+            transform: scale(1.04);
+        }
+
+        &__title {
+            margin: 16px 0 8px;
+        }
+
+        &__text {
+            margin-bottom: 12px;
+            color: rgba($primary, .75);
+        }
+
+        &:hover &__link i {
+            transform: translateX(3px);
+        }
+
+        // Uitgelicht: foto en tekst naast elkaar
+        &--featured {
+            @include media-breakpoint-up(lg) {
+                display: grid;
+                grid-template-columns: 7fr 5fr;
+                align-items: center;
+                gap: 56px;
+            }
+            .block-post__media {
+                aspect-ratio: 16 / 10;
+                border-radius: 12px;
+            }
+            .block-post__title {
+                margin: 12px 0 16px;
+                line-height: 1.15;
+            }
+            .block-post__text {
+                margin-bottom: 24px;
+                line-height: 1.7;
+            }
+        }
+
+        &__date {
+            margin-top: 20px;
+            letter-spacing: .06em;
+            color: $secondary;
+            @include media-breakpoint-up(lg) {
+                margin-top: 0;
+            }
+        }
+    }
+
+    // Dienstkaart (builder: wat we ook doen)
+    &-service {
+        overflow: hidden;
+        color: $primary;
+        text-decoration: none;
+        background-color: $gray-100;
+        border-radius: 8px;
+
+        &__media {
+            aspect-ratio: 4 / 3;
+            background-color: $gray-200;
+        }
+
+        &__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+
+        &:hover &__image {
+            transform: scale(1.04);
+        }
+
+        &__body {
+            padding: 20px 20px 24px;
+        }
+
+        &__title i {
+            flex-shrink: 0;
+            color: $red;
+            transition: transform .3s ease;
+        }
+
+        &:hover &__title i {
+            transform: translateX(4px);
+        }
+
+        &__text {
+            margin-top: 8px;
+            line-height: 1.6;
+            color: rgba($primary, .75);
+        }
+
+        // Dienstenoverzicht: lagere foto
+        &--wide &__media {
+            aspect-ratio: 16 / 9;
         }
     }
 }

@@ -1,0 +1,32 @@
+// Ronde pijlknop (sliders)
+.round-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    font-size: 16px;
+    color: $primary;
+    background: transparent;
+    border: 1px solid $primary;
+    transition: background-color .3s ease, color .3s ease, border-color .3s ease, opacity .3s ease;
+    &:hover {
+        color: $white;
+        background-color: $primary;
+    }
+    &--red {
+        color: $white;
+        background-color: $red;
+        border-color: $red;
+        &:hover {
+            background-color: shade-color($red, 15%);
+            border-color: shade-color($red, 15%);
+        }
+    }
+    &:disabled {
+        opacity: .35;
+        cursor: default;
+    }
+}

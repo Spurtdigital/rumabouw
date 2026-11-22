@@ -65,10 +65,12 @@ In `class="..."` attributes, order classes from large to small: the block/elemen
 - Each layout is wrapped in `<section class="builder-row">`.
 - No redundant wrapper `<div>`s inside a row.
 - Spacing between rows is handled in CSS via `.builder-row + .builder-row`, not a flex-gap container.
-- Legacy: the field name is currently `contentbuilder` (data-coupled). Rename it to `builder` only together with an ACF migration.
+- The flexible-content field is `builder`; layouts have descriptive names (`text`, `media`, `form`, `quote`, `buttons`, `gallery`, `faq`, `posts`, `split`, `grid`, `intro`, `cards`, `usps`, `steps`, `projects`, `services`).
+- Renaming ACF fields always needs a data migration: extend `inc/migrate.php` and run `wp creators migrate-fields` (use `--dry-run` first) on every environment.
 
 ## Commands
 
 - `npm run build` — compile SCSS/JS (Vite) and validate SCSS.
 - `npm run dev` — Vite dev server (HMR).
 - `php -l <file>` — PHP syntax check.
+- `wp creators migrate-fields [--dry-run]` — rename legacy (Dutch) ACF data to the current field names; idempotent.

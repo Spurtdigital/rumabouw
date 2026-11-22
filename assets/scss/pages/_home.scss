@@ -1,244 +1,471 @@
-.home-hero{
-    position: relative;
-    background-color: white;
-    padding: 400px 0 0 0;
-    overflow-x: hidden;
-    @include media-breakpoint-down(xl){
-        padding: 300px 0 0 0;
+.home {
+    &-hero {
+        padding-top: 146px;
+        @include media-breakpoint-down(lg) {
+            padding-top: 80px;
+        }
+
+        .eyebrow {
+            margin-bottom: 14px;
+        }
+
+        &__title {
+            line-height: 1.2;
+            // Kleiner op kleinere schermen zodat de hero in één schermhoogte past
+            @include media-breakpoint-down(md) {
+                font-size: 2.125rem;
+            }
+        }
+
+        &__text {
+            margin: 0 0 26px;
+        }
+
+        &__link {
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        // Kaarten over (bijna) de volle breedte
+        &__cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 46px;
+            padding: 10px;
+            // Desktop: flex, zodat de kaart onder de muis breder kan worden
+            @media (min-width: 992px) and (hover: hover) {
+                display: flex;
+            }
+            @include media-breakpoint-down(lg) {
+                grid-template-columns: repeat(2, 1fr);
+                margin-top: 40px;
+            }
+            // Mobiel: alle vier de diensten in één oogopslag (2×2), direct aantikbaar
+            @include media-breakpoint-down(md) {
+                margin-top: 32px;
+                padding: 0 16px 16px;
+            }
+            // Smalle telefoons (< 440px): tegels onder elkaar
+            @media (max-width: 439.98px) {
+                grid-template-columns: 1fr;
+            }
+        }
     }
-    @include media-breakpoint-down(lg){
-        padding: 250px 0 0 0;
+
+    &-card {
+        display: flex;
+        align-items: flex-end;
+        // Past in de schermhoogte: --hero-cards-top wordt via JS gezet (top van de kaarten)
+        height: clamp(300px, calc(100svh - var(--hero-cards-top, 0px)), 461px);
+        border-radius: 8px;
+        background-color: $gray-800;
+        isolation: isolate;
+        scroll-snap-align: start;
+        @include media-breakpoint-down(xl) {
+            height: clamp(300px, calc(100svh - var(--hero-cards-top, 0px)), 400px);
+        }
+        // Mobiel: compacte tegel met titel en pijl
+        @include media-breakpoint-down(md) {
+            height: auto;
+            aspect-ratio: 1 / 1;
+            @media (max-width: 439.98px) {
+                aspect-ratio: 16 / 9;
+            }
+            .home-card__content {
+                width: 100%;
+                padding: 0 14px 14px;
+            }
+            .home-card__number {
+                margin-bottom: 2px;
+            }
+            .home-card__title {
+                margin-bottom: 0 !important;
+                padding-right: 28px;
+                font-size: 1rem !important; // overschrijft fs-4 op kleine tegels
+                line-height: 1.25;
+            }
+            .home-card__link {
+                position: absolute;
+                right: 14px;
+                bottom: 14px;
+            }
+            .home-card__icon {
+                width: 22px;
+                height: 22px;
+            }
+        }
+
+        // Donker verloop onderin voor leesbaarheid
+        &:after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(180deg, rgba($black, 0) 40%, rgba($black, .7) 100%);
+        }
+
+        &__image {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+
+        &:hover &__image {
+            transform: scale(1.04);
+        }
+
+        // Tekst + knop: op desktop pas zichtbaar bij hover
+        &__reveal {
+            display: grid;
+            grid-template-rows: 1fr;
+        }
+
+        &__more {
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        @media (min-width: 992px) and (hover: hover) {
+            flex: 1 1 0;
+            min-width: 0;
+            transition: flex-grow .5s cubic-bezier(.4, 0, .2, 1);
+
+            &__reveal {
+                grid-template-rows: 0fr;
+                opacity: 0;
+                transition: grid-template-rows .45s cubic-bezier(.4, 0, .2, 1), opacity .3s ease;
+            }
+
+            &:hover,
+            &:focus-within {
+                flex-grow: 1.35;
+            }
+
+            &:hover &__reveal,
+            &:focus-within &__reveal {
+                grid-template-rows: 1fr;
+                opacity: 1;
+                transition-delay: .1s;
+            }
+
+            &__title {
+                white-space: nowrap;
+            }
+        }
+
+        &__content {
+            padding: 0 28px 28px;
+        }
+
+        &__number {
+            margin-bottom: 6px;
+            font-size: 10px;
+            opacity: .7;
+        }
+
+        &__text {
+            max-width: 280px;
+            margin: 8px 0 18px;
+            line-height: 1.4;
+            opacity: .85;
+        }
+
+        &__link {
+            gap: 8px;
+            color: $white;
+            text-decoration: none;
+        }
+
+        &__icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            background-color: $red;
+            transition: transform .3s ease;
+        }
+
+        &:hover &__icon {
+            transform: translateX(3px);
+        }
     }
-    &__image{
-        content:'';
-        position: absolute;
-        top: 0;
-        right: 0;
-        height: 100%;
-        background-color: $gray-200;
-        z-index: 0;
-        background-size: cover;
-        background-repeat: no-repeat;
-        background-position: center center;
-        @include calc-container-placement(xxl, 'true');
-        @include media-breakpoint-down(xxl){
-            @include calc-container-placement(xl, 'true');
+
+    &-about {
+        padding: 86px 0 100px;
+        @include media-breakpoint-down(lg) {
+            padding: 64px 0 72px;
         }
-        @include media-breakpoint-down(xl){
-            @include calc-container-placement(lg, 'true');
+
+        &__eyebrow {
+            margin-top: 6px;
         }
-        @include media-breakpoint-down(lg){
-            @include calc-container-placement(md, 'false');
+
+        &__title {
+            margin-bottom: 30px;
+            line-height: 1.13;
         }
-        @include media-breakpoint-down(md){
-            height: calc(100% - 100px);
+
+        &__text {
+            max-width: 720px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+            color: rgba($primary, .8);
         }
-        &--video{
-            video{
+
+        &__items {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 23px;
+            @include media-breakpoint-down(md) {
+                grid-template-columns: repeat(2, 1fr);
+                row-gap: 32px;
+            }
+        }
+
+        &__item {
+            padding-top: 14px;
+            border-top: 1px solid #e2e2e3;
+        }
+
+        &__number {
+            margin-bottom: 8px;
+            color: $red;
+        }
+    }
+
+    &-services {
+        padding: 100px 0 80px;
+        @include media-breakpoint-down(lg) {
+            padding: 72px 0 64px;
+        }
+
+        &__eyebrow {
+            margin-bottom: 19px;
+        }
+
+        &__title {
+            margin-bottom: 42px;
+            line-height: 1.13;
+        }
+
+        &__list {
+            border-top: 1px solid rgba($primary, .15);
+        }
+
+        &__item {
+            border-bottom: 1px solid rgba($primary, .15);
+        }
+
+        &__link {
+            padding: 23px 0;
+            color: rgba($primary, .5);
+            text-decoration: none;
+            transition: color .3s ease;
+            @include media-breakpoint-down(md) {
+                padding: 16px 0;
+            }
+        }
+
+        &__number {
+            width: 40px;
+            flex-shrink: 0;
+            color: rgba($red, .45);
+            transition: color .3s ease;
+        }
+
+        &__name {
+            line-height: 1.2;
+        }
+
+        &__arrow {
+            transition: transform .3s ease;
+        }
+
+        // Actief (hover / focus): donker, rood nummer, pijl schuift
+        &__item.is-active &__link,
+        &__link:hover,
+        &__link:focus-visible {
+            color: $primary;
+            .home-services__number {
+                color: $red;
+            }
+            .home-services__arrow {
+                transform: translateX(4px);
+            }
+        }
+
+        &__more {
+            gap: 6px;
+            margin-top: 37px;
+        }
+
+        // Foto rechts met rood hoekje
+        &__media {
+            width: 495px;
+            height: 616px;
+            padding: 12px 12px 0 0;
+            margin-top: -7px;
+            &:before {
+                content: '';
                 position: absolute;
                 top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                display: block;
-                object-fit: cover;
+                right: 0;
+                width: 67px;
+                height: 67px;
+                border-top: 5px solid $red;
+                border-right: 5px solid $red;
             }
         }
-    }
-    &__content{
-        background-color: white;
-        position: relative;
-        padding: 75px 0 50px 0;
-        padding-right: 25px;
-        @include media-breakpoint-down(xxl){
-            padding: 50px 0 25px 0;
-            .display-1{
-               @include font-size(38px);
+
+        &__figure {
+            inset: 12px 12px 0 0;
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity .5s ease;
+            &.is-active {
+                opacity: 1;
             }
         }
-        @include media-breakpoint-down(md){
-            padding: 50px 0 25px 0;
-        }
-        @include media-breakpoint-down(sm){
-            padding: 30px 0 15px 0;
-        }
-        &:before{
-            content:'';
-            position: absolute;
-            right: 0;
-            width: 50vw;
-            top: 0;
+
+        &__image {
+            width: 100%;
             height: 100%;
-            background-color: white;
-            z-index: -1;
-            @include media-breakpoint-down(xl){
-                width: 100vw;
-            }
+            object-fit: cover;
+            transform: scale(1.04);
+            transition: transform 1.2s ease;
         }
-    }
-    .container{
-        position: relative;
-        z-index: 3;
-    }
-}
-.project-slider{
-    width: 100vw;
-    right: 0;
-    .swiper{
-        overflow: visible;
-    }
-    &__slide{
-        @include calc-gridsize(xxl, 2);
-        @include media-breakpoint-down(xxl){
-            @include calc-gridsize(xl, 2);
-        }
-        @include media-breakpoint-down(xl){
-            @include calc-gridsize(lg, 2);
-        }
-    }
-}
 
-.home-about{
-    &__media{
-        content:'';
-        position: relative;
-        height: 100%;
-        width: 100%;
-        @include media-breakpoint-down(lg){
-            height: 350px;
+        &__figure.is-active &__image {
+            transform: scale(1);
         }
-        @include media-breakpoint-down(md){
-            height: 300px;
-        }
-        @include media-breakpoint-down(sm){
-            height: 275px;
-        }
-        &:before{
-            content:'';
-            position: absolute; 
-            top: 0;
-            left: 0;
-            background-image: url(../../images/shape.svg);
-            background-size: contain;
-            background-repeat: no-repeat;
-            height: 50px;
-            width: 50px;
-            z-index: 3;
-            @include media-breakpoint-down(sm){
-                height: 30px;
-                width: 30px;
-                left: -5px;
-                top: -5px;
 
-            }
-            @media screen and (max-width: 425px) {
-                height: 25px;
-                width: 25px;
-            }
+        &__label {
+            left: 15px;
+            bottom: 15px;
+            padding: 7px 16px;
+            color: $primary;
+            background-color: $white;
         }
     }
-    &__image{
-        content:'';
-        position: absolute;
-        height: calc(100% - 50px);
-        width: calc(100% - 25px);
-        top: 50%;
-        right:0;
-        transform: translateY(-50%);
-        background-color: $gray-200;
-        background-size: cover;
-        background-repeat: no-repeat;
-        @include media-breakpoint-down(sm){
-            width: calc(100% - 10px);
-            height: calc(100% - 15px);
-        }
-    }
-}
 
-.home-service{
-    // background-color: $primary;
-    position: relative;
-    padding: 100px 0;
-    @include media-breakpoint-down(sm){
-        padding: 50px 0;
-    }
-    &:after{
-        position: absolute;
-        // right: 0;
-        top: 0;
-        height: 100%;
-        content:'';
-        background-color: $primary;
-        left:0;
-        z-index: 2;
-        @include calc-container-placement(xxl, 'true');
-        @include media-breakpoint-down(xxl){
-            @include calc-container-placement(xl, 'true');
+    // Wie we zijn
+    &-team {
+        padding: 73px 0 84px;
+        background-color: #1d1e1f;
+        @include media-breakpoint-down(lg) {
+            padding: 64px 0;
         }
-        @include media-breakpoint-down(xl){
-            @include calc-container-placement(lg, 'true');
-        }
-        @include media-breakpoint-down(lg){
-            @include calc-container-placement(md, 'false');
-        }
-    }
-    >.container{
-        position: relative;
-        z-index: 3;
-    }
-    &__media{
-        content:'';
-        position: relative;
-        height: 100%;
-        width: 50vw;
-    }
-    &__image{
-        content:'';
-        position: absolute; 
-        top: 0;
-        left: 0;
-        height: 100%;
-        width: 100%;
-        background-color: $gray-300;
-        background-size: cover;
-        background-position: center center;
-        background-repeat: no-repeat;
-    }
-    &__list{
-        padding: 0;
-        margin: 0;
-        li{
-            border-bottom: 1px solid rgba(255,255,255,0.5);
-            padding: 15px 0;
-            line-height: 35px;
-            margin: 5px 0;
-            transition: all .5s ease;
-            &:hover{
-                border-bottom: 1px solid rgba(255,255,255,1);
-                a{
-                    &:after{
-                        transform: translateX(-10px);
-                        opacity:1;
-                    }
-                }
-            }
-            a{
-                color:white;
-                text-decoration: none;
-                width: 100%;
-                display: block;
-                overflow-x: hidden;
-                transition: all .3s ease;
-                &:after{
-                    content:'\f178';
-                    font-family: 'Font Awesome 7 Pro';
-                    font-weight: 300;
-                    float: right;
-                    transform: translatex(50px);
-                    transition: all .5s ease;
-                    opacity: 0;
-                }
+
+        &__media {
+            max-width: 480px;
+            // Grijs blokje linksonder, zoals in het logo
+            &:before {
+                content: '';
+                position: absolute;
+                left: -19px;
+                bottom: -19px;
+                width: 54px;
+                height: 54px;
+                background-color: #d0d0d0;
             }
         }
+
+        &__image {
+            display: block;
+            width: 100%;
+            height: 656px;
+            object-fit: cover;
+            border-radius: 24px;
+            @include media-breakpoint-down(lg) {
+                height: 480px;
+            }
+        }
+
+        &__eyebrow {
+            margin-bottom: 12px;
+            color: rgba($white, .55);
+        }
+
+        &__title {
+            max-width: 500px;
+            margin-bottom: 36px;
+            line-height: 1.17;
+        }
+
+        &__text {
+            max-width: 450px;
+            margin-bottom: 26px;
+            color: rgba($white, .85);
+        }
+
+        &__contacts {
+            max-width: 483px;
+            border-top: 1px solid rgba($white, .2);
+        }
+
+        &__contact {
+            border-bottom: 1px solid rgba($white, .2);
+        }
+
+        &__link {
+            gap: 24px;
+            padding: 14px 0 18px;
+            color: $white;
+            text-decoration: none;
+        }
+
+        &__avatar {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+        }
+
+        &__phone {
+            margin-top: 2px;
+            color: rgba($white, .55);
+        }
+
+        &__icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 25px;
+            height: 25px;
+            background-color: $red;
+            transition: transform .3s ease;
+        }
+
+        &__link:hover &__icon {
+            transform: translateX(4px);
+        }
+
+        &__note {
+            margin-top: 18px;
+            color: rgba($white, .55);
+        }
+    }
+
+    // Laatste projecten (slider)
+
+
+    // Uitgelicht
+    &-news {
+        padding: 54px 0 100px;
+
+        &__eyebrow {
+            margin-bottom: 12px;
+        }
+
+        &__head {
+            margin-bottom: 32px;
+        }
+
+
     }
 }

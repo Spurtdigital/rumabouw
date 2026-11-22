@@ -1,334 +1,674 @@
-.builder-row {
-    & + & {
-        margin-top: $spacer * 5;
-    }
 
-    &:last-child {
-        margin-bottom: $spacer * 5;
-    }
+.builder {
+    // Ruimte tussen builder-rijen
+    &-row {
+        & + & {
+            margin-top: $spacer * 5;
+        }
+
+        &:last-child {
+            margin-bottom: $spacer * 10;
+        }
+
+        // Eerste gewone rij direct onder de header
+        &:first-child:not(&--section) {
+            margin-top: 80px;
+            @include media-breakpoint-down(lg) {
+                margin-top: 56px;
+            }
+        }
+
+        // Volle secties met eigen achtergrond en padding
+        &--section {
+            padding: 104px 0;
+            @include media-breakpoint-down(lg) {
+                padding: 72px 0;
+            }
+        }
+
+        // Secties regelen hun ruimte zelf met padding
+        & + &--section,
+        &--section + &,
+        &--section:last-child {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        // Twee witte of twee lichte secties achter elkaar: geen dubbele ruimte
+        &--section:not(.bg-light):not(&--dark) + &--section:not(.bg-light):not(&--dark),
+        &--section.bg-light + &--section.bg-light {
+            padding-top: 0;
+        }
+
+        // Gewone rij direct na een sectie
+        &--section + &:not(&--section) {
+            margin-top: 0;
+        }
+
+        // Gewone rij naast een gekleurde sectie: ruimte buiten de achtergrond
+        &--section.bg-light + &:not(&--section),
+        &--dark + &:not(&--section),
+        &:not(&--section) + &--section.bg-light,
+        &:not(&--section) + &--dark {
+            margin-top: 104px;
+            @include media-breakpoint-down(lg) {
+                margin-top: 72px;
+            }
+        }
 }
 
-.builder{
-    &-media{
-        position: relative;
-        &:before{
-            content:'';
+    // Tekstvlak (wysiwyg)
+    &-text {
+        line-height: 1.8;
+        color: rgba($primary, .8);
+
+        h2,
+        h3,
+        h4 {
+            margin: 40px 0 16px;
+            line-height: 1.2;
+            color: $primary;
+            &:first-child {
+                margin-top: 0;
+            }
+        }
+
+        h2 {
+            @extend .display-6;
+        }
+
+        h3 {
+            @extend .fs-4;
+        }
+
+        h4 {
+            @extend .fs-5;
+        }
+
+        p:last-child,
+        ul:last-child,
+        ol:last-child {
+            margin-bottom: 0;
+        }
+
+        a {
+            color: $primary;
+            text-decoration: none;
+            border-bottom: 1px solid $red;
+            transition: color .2s ease;
+            &:hover {
+                color: $red;
+            }
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+            li {
+                position: relative;
+                padding-left: 24px;
+                margin-bottom: 8px;
+                &:before {
+                    content: '';
+                    position: absolute;
+                    top: .75em;
+                    left: 0;
+                    width: 8px;
+                    height: 8px;
+                    background-color: $red;
+                    border-radius: 2px;
+                }
+            }
+        }
+
+        ol {
+            padding-left: 20px;
+            li::marker {
+                font-family: $font-family-monospace;
+                color: $red;
+            }
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+    }
+
+    // Losse afbeelding: breed, met rood hoekje
+    &-photo {
+        @include media-breakpoint-up(xl) {
+            max-width: 83.333%;
+        }
+    }
+
+    // Reeks foto's: eerste groot, daarna twee kolommen (laatste oneven foto weer breed)
+    &-photos {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        @include media-breakpoint-down(md) {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .builder-media {
+            &:first-child,
+            &:nth-child(even):last-child {
+                grid-column: 1 / -1;
+            }
+            &:first-child .builder-media__image,
+            &:nth-child(even):last-child .builder-media__image {
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        .builder-media__image {
+            aspect-ratio: 4 / 3;
+            img,
+            video {
+                height: 100%;
+                object-fit: cover;
+                transition: transform .6s ease;
+            }
+        }
+
+        .builder-media:hover img {
+            transform: scale(1.03);
+        }
+    }
+
+    // Losse afbeelding / video
+    &-media {
+        isolation: isolate;
+
+        &--corner {
+            padding: 8px 8px 0 0;
+        }
+
+        &--corner:before {
+            content: '';
             position: absolute;
             top: 0;
-            left: 0;
-            background-image: url(../../images/shape.svg);
-            background-size: contain;
-            background-repeat: no-repeat;
-            height: 50px;
-            width: 50px;
-            z-index: 3;
-            @include media-breakpoint-down(sm){
-                height: 30px;
-                width: 30px;
-                left: -5px;
-                top: -5px;
-            }
-            @media screen and (max-width: 425px) {
-                height: 25px;
-                width: 25px;
-            }
+            right: 0;
+            z-index: -1;
+            width: 67px;
+            height: 67px;
+            border-top: 5px solid $red;
+            border-right: 5px solid $red;
         }
-        &--video{
-            &:hover{
-                &:after{
-                    transform: translate(-50%, -50%) scale(1.1);
-                }
-            }
-            &:after{
-                position: absolute;
-                top: 50%;
-                left: 50%;
-                content:'\f04b';
-                font-family: 'Font Awesome 7 Pro';
-                text-align: center;
-                color:$primary;
-                line-height: 75px;
-                font-size: 25px;
-                height: 75px;
-                width: 75px;
-                background-color: $white;
-                transform: translate(-50%, -50%);
-                border-radius: 50%;
-                transition: transform .3s ease;
-                @include media-breakpoint-down(md){
-                    height: 50px;
-                    width: 50px;
-                    line-height: 50px;
-                }
-            }
-        }
-        &__image{
+
+        &__image {
+            border-radius: 12px;
+            background-color: $gray-200;
             img,
-            video{
-                height: 100%;
-                width: 100%;
-                object-fit: cover;
-                object-position: center center;
-            }
-            video{
+            video {
                 display: block;
+                width: 100%;
+                height: auto;
             }
         }
-        &__content{
-            margin: 20px 0 0 0;
-            p{
+
+        &__content {
+            margin-top: 12px;
+            color: $secondary;
+        }
+
+        &__play {
+            position: absolute;
+            top: calc(50% + 4px);
+            left: calc(50% - 4px);
+            width: 72px;
+            height: 72px;
+            color: $white;
+            text-decoration: none;
+            background-color: $red;
+            transform: translate(-50%, -50%);
+            transition: transform .3s ease;
+            @include media-breakpoint-down(md) {
+                width: 52px;
+                height: 52px;
+            }
+        }
+
+        &:hover &__play {
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+    }
+
+    // Contact Form 7 in een lichte kaart
+    &-form {
+        padding: 48px;
+        border-radius: 14px;
+        @include media-breakpoint-down(md) {
+            padding: 28px 20px;
+        }
+    }
+
+    // Quote
+    &-quote {
+        padding: 8px 0 8px 32px;
+        border-left: 3px solid $red;
+
+        &__icon {
+            display: block;
+            margin-bottom: 16px;
+            color: $red;
+        }
+
+        &__quote {
+            line-height: 1.35;
+            color: $primary;
+        }
+
+        &__quoter {
+            gap: 12px;
+            margin-top: 20px;
+            letter-spacing: .06em;
+            color: $secondary;
+            &:before {
+                content: '';
+                width: 24px;
+                height: 1px;
+                background-color: currentColor;
+            }
+        }
+    }
+
+    // Fotogrid
+    &-grid {
+        &__item {
+            border-radius: 12px;
+            background-color: $gray-200;
+        }
+
+        &__image {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform .6s ease;
+        }
+
+        &__item:hover &__image {
+            transform: scale(1.04);
+        }
+
+        &--columns &__item {
+            aspect-ratio: 4 / 3;
+        }
+
+        &--columns &__image {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &--masonry {
+            column-count: 2;
+            column-gap: 24px;
+            @include media-breakpoint-up(lg) {
+                column-count: 3;
+            }
+            .builder-grid__item {
+                break-inside: avoid;
+                margin-bottom: 24px;
+            }
+        }
+    }
+
+    // Galerij slider (loopt rechts door tot de rand)
+    &-gallery {
+        &__slider {
+            overflow: visible;
+        }
+
+        &__slide {
+            width: 480px;
+            @include media-breakpoint-down(md) {
+                width: 85%;
+            }
+        }
+
+        &__media {
+            aspect-ratio: 4 / 3;
+            border-radius: 12px;
+            background-color: $gray-200;
+        }
+
+        &__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+
+        &__media:hover &__image {
+            transform: scale(1.04);
+        }
+
+        &__footer {
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        &__progress {
+            height: 1px;
+            margin-right: 20px;
+            background-color: rgba($primary, .12);
+            span {
+                display: block;
+                width: 0;
+                height: 100%;
+                background-color: $red;
+                transition: width .4s ease;
+            }
+        }
+
+        &__count {
+            margin-right: 6px;
+            color: $secondary;
+        }
+    }
+
+    // FAQ
+    &-faq {
+        border-top: 1px solid $gray-300;
+
+        &__item {
+            border-bottom: 1px solid $gray-300;
+        }
+
+        &__header {
+            gap: 24px;
+            padding: 22px 0;
+            color: $primary;
+            background: none;
+            border: 0;
+            transition: color .2s ease;
+            &:hover {
+                color: $red;
+            }
+        }
+
+        &__toggler {
+            width: 32px;
+            height: 32px;
+            color: $primary;
+            border: 1px solid $gray-300;
+            transition: transform .3s ease, background-color .3s ease, color .3s ease, border-color .3s ease;
+            .is-active & {
+                color: $white;
+                background-color: $red;
+                border-color: $red;
+                transform: rotate(45deg);
+            }
+        }
+
+        &__content {
+            display: none;
+            padding: 0 56px 24px 0;
+            line-height: 1.8;
+            color: rgba($primary, .75);
+            p:last-child {
                 margin-bottom: 0;
             }
         }
     }
-    &-split{
-        &__media{
-            position: relative;
-            height: 0;
-            padding-bottom: 75%;
+
+    // Gedeelde koppen
+    &-eyebrow,
+    &-intro__eyebrow,
+    &-usps__eyebrow {
+        margin-bottom: 12px;
+        color: $secondary;
+    }
+
+    &-title {
+        margin-bottom: 28px;
+        line-height: 1.13;
+    }
+
+    // Intro met foto's
+    &-intro {
+        &__text {
+            line-height: 1.8;
+            color: rgba($primary, .75);
+            @include media-breakpoint-up(md) {
+                columns: 2;
+                column-gap: 48px;
+            }
+            p {
+                break-inside: avoid-column;
+            }
+        }
+
+        &__images {
+            display: grid;
+            gap: 24px;
+            margin-top: 46px;
+            @include media-breakpoint-up(md) {
+                &--2 {
+                    grid-template-columns: 1fr 1fr;
+                }
+                &--3 {
+                    grid-template-columns: 1.42fr 1fr;
+                    grid-template-rows: repeat(2, 204px);
+                    .builder-intro__figure:first-child {
+                        grid-row: span 2;
+                    }
+                }
+            }
+        }
+
+        &__figure {
+            border-radius: 12px;
             background-color: $gray-200;
-            &:before{
-                content:'';
-                position: absolute;
-                top: 0;
-                left: 0;
-                background-image: url(../../images/shape.svg);
-                background-size: contain;
-                background-repeat: no-repeat;
-                height: 50px;
-                width: 50px;
-                z-index: 3;
-                @include media-breakpoint-down(sm){
-                    height: 30px;
-                    width: 30px;
-                    left: -5px;
-                    top: -5px;
-                }
-                @media screen and (max-width: 425px) {
-                    height: 25px;
-                    width: 25px;
-                }
+            .builder-intro__images--1 & {
+                aspect-ratio: 16 / 7;
             }
-            img,
-            video{
-                position: absolute;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                object-position: center center;
-                display: block;
-            }
-            @include media-breakpoint-down(lg){
-                margin-bottom: 25px;
-            }
-        }
-        &__content{
-            @include media-breakpoint-up(lg){
-                padding: 25px 0;
-            }
-        }
-    }
-    &-grid{
-        &__item{
-            position: relative;
-            overflow: hidden;
-            img{
-                display: block;
-                width: 100%;
-            }
-        }
-        &--columns{
-            .builder-grid__item{
+            .builder-intro__images--2 & {
                 aspect-ratio: 4 / 3;
-                img{
-                    height: 100%;
-                    object-fit: cover;
-                    object-position: center center;
-                }
+            }
+            @include media-breakpoint-down(md) {
+                aspect-ratio: 4 / 3;
             }
         }
-        &--masonry{
-            column-count: 2;
-            column-gap: 20px;
-            @include media-breakpoint-up(lg){
-                column-count: 3;
-            }
-            .builder-grid__item{
-                break-inside: avoid;
-                margin-bottom: 20px;
-            }
-        }
-    }
-    &-quote{
-        position: relative;
-        &:before{
-            position: absolute;
-            top: -30px;
 
-            content:'"';
-            color:$primary;
-            opacity: .3;
-            font-weight: bold;
-            font-size: 62px;
-            top: -40px;
-            left: -10px;
-            @include media-breakpoint-down(md){
-                font-size: 52px;
-                top: -30px;
-                left: -5px;
-            }
-
-        }
-        &__quote{
-
-        }
-        &__quoter{
-            display: inline-block;
-            p{
-                &:before{
-                    content:'-';
-                    color:$primary;
-                    display: inline-block;
-                    margin-right: 15px;
-                }
-            }
-        }
-    }
-    &-slide__media{
-        position: relative;
-        height: 0;
-        padding-bottom: 50%;
-        @include media-breakpoint-down(md){
-            padding-bottom: 67%;
-        }
-        img{
-            position: absolute;
-            top: 0;
-            left: 0;
+        &__image {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
     }
-    &-slider{
-        .swiper-slide {
-            height: auto;
+
+    // Kaarten (mogelijkheden)
+    &-cards {
+        &__intro {
+            line-height: 1.7;
+            color: rgba($primary, .75);
+        }
+
+        &__items {
+            margin-top: 48px;
         }
     }
-    &-faq{
-        &-item {
-            margin: 0 0 40px;
-            border-left: 5px solid $primary;
-            padding: 20px 20px;
+
+    &-card {
+        padding: 12px;
+        border-radius: 14px;
+
+        &__media {
+            aspect-ratio: 4 / 3;
+            border-radius: 8px;
+            background-color: $gray-200;
+        }
+
+        &__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease;
+        }
+
+        &:hover &__image {
+            transform: scale(1.04);
+        }
+
+        &__body {
+            padding: 20px 12px 14px;
+        }
+
+        &__label {
+            padding: 4px 10px;
+            font-size: 10px;
+            letter-spacing: .08em;
+            line-height: 1.4;
             background-color: $gray-100;
-            &.is-active {
-                .builder-faq-item__toggler {
-                    &:after {
-                        transform: translate(-50%, -50%) rotate(180deg);
-                    }
-                }
+            border: 1px solid $gray-300;
+            border-radius: 50rem;
+            &--highlight {
+                color: $white;
+                background-color: $primary;
+                border-color: $primary;
             }
-            &__header {
-                position: relative;
+        }
+
+        &__text {
+            margin-top: 12px;
+            line-height: 1.6;
+            color: rgba($primary, .75);
+        }
+    }
+
+    // Waarom Ruma: compacte bovenruimte volgens ontwerp
+    &-row--usps {
+        padding-top: 56px;
+    }
+
+    &-usps {
+        &__items {
+            display: grid;
+            gap: 24px;
+            @include media-breakpoint-up(md) {
+                grid-template-columns: repeat(3, 1fr);
+                &--2 { grid-template-columns: repeat(2, 1fr); }
+                &--4 { grid-template-columns: repeat(4, 1fr); }
             }
-            &__title {
-                @include font-size(18);
-                display: block;
-            }
-            &__toggler {
-                top: 0px;
-                right: 0;
-                display: block;
-                height: 12px;
+        }
+
+        &__item {
+            padding-top: 24px;
+            border-top: 1px solid rgba($primary, .45);
+        }
+
+        &__number {
+            margin-bottom: 10px;
+            color: $red;
+        }
+
+        &__title {
+            margin-bottom: 10px;
+        }
+
+        &__text {
+            line-height: 1.6;
+            color: rgba($primary, .75);
+        }
+    }
+
+    // Tekst + afbeelding (layout09)
+    &-split {
+        &__media {
+            padding: 8px 8px 0 0;
+            &:before {
+                content: '';
                 position: absolute;
-                width: 12px;
-                &:before,
-                &:after {
-                    background-color: $black;
-                    content: '';
-                    height: 2px;
-                    left: 50%;
-                    position: absolute;
-                    top: 50%;
-                    width: 12px;
-                }
-                &:before {
-                    transform: translate(-50%, -50%);
-                }
-                &:after {
-                    transform: translate(-50%, -50%) rotate(90deg);
-                    transition: transform .3s ease;
-                }
+                top: 0;
+                right: 0;
+                z-index: -1;
+                width: 67px;
+                height: 67px;
+                border-top: 5px solid $red;
+                border-right: 5px solid $red;
             }
-            &__content {
-                display: none;
-                padding: 20px 0 0;
+            &--left {
+                isolation: isolate;
+            }
+            &--right {
+                isolation: isolate;
+            }
+            img,
+            video {
+                display: block;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 4 / 5;
+                object-fit: cover;
+                border-radius: 12px;
+                @include media-breakpoint-down(lg) {
+                    aspect-ratio: 4 / 3;
+                }
             }
         }
+
+        &__text {
+            line-height: 1.8;
+            color: rgba($primary, .75);
+            p:last-child {
+                margin-bottom: 0;
+            }
+        }
+
+        &__list {
+            margin-top: 28px;
+        }
+
+        &__item {
+            padding: 18px 0;
+            border-top: 1px solid $gray-300;
+            &:last-child {
+                border-bottom: 1px solid $gray-300;
+            }
+        }
+
+        &__note {
+            margin-top: 4px;
+            color: rgba($primary, .75);
+        }
     }
-}
 
+    // Werkwijze
+    &-steps {
+        &__items {
+            margin-top: 20px;
+        }
 
-.slide-container{
-    overflow-x:visible;
-    .swiper{
-        overflow:visible;
-    }
-    img{
-        height: 100%;
-        width: 100%;
-        object-fit: cover;
-    }
-}
+        &__item {
+            padding: 28px 28px 32px;
+            border-radius: 14px;
+        }
 
-
-
-.slider{
-    &__line{
-        border-bottom: 1px solid $primary;
-        content:'';
-        width: 75%;
-        position: relative;
-        margin: 25px auto;
-        &:before {
-            height: 3px;
-            width:100%;
-            border-radius: 2px;
+        &__number {
+            width: 40px;
+            height: 40px;
+            color: $white;
             background-color: $primary;
-            content:'';
-            position: absolute;
-            left: 0;
-            bottom: -2px;
-            transform-origin: left center;
-            transform: scaleX(0);
-            transition: transform .8s ease;
-        }
-        &[data-number="0"]{
-            &:before{
-                transform: scaleX(0.10);
+            &--active {
+                background-color: $red;
             }
         }
-        &[data-number="1"]{
-            &:before{
-                transform: scaleX(0.25);
-            }
+
+        &__title {
+            margin: 24px 0 10px;
         }
-        &[data-number="2"]{
-            &:before{
-                transform: scaleX(0.50);
-            }
+
+        &__text {
+            line-height: 1.6;
+            color: rgba($primary, .75);
         }
-        &[data-number="3"]{
-            &:before{
-                transform: scaleX(0.75);
-            }
-        }
-        &[data-number="4"]{
-            &:before{
-                transform: scaleX(1);
-            }
+
+        &__button {
+            margin-top: 46px;
         }
     }
 }

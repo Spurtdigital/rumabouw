@@ -1,4 +1,12 @@
 {
+  "assets/images/mark.svg": {
+    "file": "images/mark.svg",
+    "src": "assets/images/mark.svg"
+  },
+  "assets/images/rumabouw-white.svg": {
+    "file": "images/rumabouw-white.svg",
+    "src": "assets/images/rumabouw-white.svg"
+  },
   "assets/images/rumabouw.svg": {
     "file": "images/rumabouw.svg",
     "src": "assets/images/rumabouw.svg"
@@ -17,7 +25,9 @@
       "fonts/geist-vietnamese-wght-normal.woff2",
       "fonts/geist-latin-ext-wght-normal.woff2",
       "fonts/geist-latin-wght-normal.woff2",
-      "images/rumabouw.svg"
+      "images/mark.svg",
+      "images/rumabouw.svg",
+      "images/rumabouw-white.svg"
     ]
   },
   "node_modules/@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2": {

@@ -228,31 +228,75 @@
 
 
 //
-// Rumabouw klant-specifieke button styling
+// Rumabouw buttons: pill met pijl in een cirkel
+// Rood = .btn-danger, zwart = .btn-primary
 //
 
 .btn {
-  height: 45px;
-  line-height: 45px;
-  padding: 0 15px 0 25px;
-  font-size: 14px;
-  font-weight: $font-weight-bold;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 8px 8px 20px;
+  line-height: 1.5;
 
+  // Pijl in cirkel
   &:after {
-    content: '\f178';
+    content: '\f061';
     font-family: 'Font Awesome 7 Pro';
-    margin-left: 20px;
-    position: relative;
-    top: -1px;
+    font-weight: 900;
+    font-size: 11px;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    line-height: 25px;
+    text-align: center;
+    border-radius: 50%;
+    overflow: hidden;
+    color: inherit;
+    background-color: rgba($white, .35);
+    transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  // Hover: pijl schiet eruit en komt terug
+  &:hover:after,
+  &:focus-visible:after {
+    transform: scale(1.08);
+    animation: btn-arrow .5s cubic-bezier(.65, 0, .35, 1);
   }
 }
 
-.btn-secondary {
-  color: white;
+// Link- en sluitknoppen houden de standaard Bootstrap-vorm
+.btn-link,
+.btn-close {
+  display: inline-block;
+  padding: var(--#{$prefix}btn-padding-y) var(--#{$prefix}btn-padding-x);
+  &:after {
+    display: none;
+  }
+}
 
-  &:hover {
-    color: white;
+// Rood altijd met witte tekst (contrast-functie kiest anders zwart)
+.btn-danger {
+  --#{$prefix}btn-color: #{$white};
+  --#{$prefix}btn-hover-color: #{$white};
+  --#{$prefix}btn-active-color: #{$white};
+}
+
+// Submit inputs kunnen geen pseudo-element tonen
+input.btn:not(.btn-link) {
+  padding: 9px 20px;
+}
+
+@keyframes btn-arrow {
+  0%   { text-indent: 0; }
+  45%  { text-indent: 60px; }
+  46%  { text-indent: -60px; }
+  100% { text-indent: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:after {
+    animation: none !important;
   }
 }

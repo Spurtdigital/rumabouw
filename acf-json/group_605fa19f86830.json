@@ -3,11 +3,11 @@
     "title": "Intro opties",
     "fields": [
         {
-            "key": "field_605fa1a35c9e7",
-            "label": "Titel",
-            "name": "titel",
-            "type": "text",
-            "instructions": "Vul dit veld als je een andere titel wilt tonen.",
+            "key": "field_674c000001",
+            "label": "Header",
+            "name": "intro",
+            "type": "group",
+            "instructions": "Weergave van de header bovenaan de pagina.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -15,30 +15,126 @@
                 "class": "",
                 "id": ""
             },
-            "default_value": "",
-            "placeholder": "",
-            "prepend": "",
-            "append": "",
-            "maxlength": ""
-        },
-        {
-            "key": "field_605fa1b15c9e8",
-            "label": "Intro tekst",
-            "name": "tekst",
-            "type": "textarea",
-            "instructions": "Vul dit veld met intro tekst.",
-            "required": 0,
-            "conditional_logic": 0,
-            "wrapper": {
-                "width": "",
-                "class": "",
-                "id": ""
-            },
-            "default_value": "",
-            "placeholder": "",
-            "maxlength": "",
-            "rows": 5,
-            "new_lines": ""
+            "layout": "block",
+            "sub_fields": [
+                {
+                    "key": "field_605fa1a35c9e7",
+                    "label": "Titel (override)",
+                    "name": "title",
+                    "type": "text",
+                    "instructions": "Vul dit veld als je een andere titel wilt tonen.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "maxlength": "",
+                    "parent": "field_674c000001"
+                },
+                {
+                    "key": "field_605fa1b15c9e8",
+                    "label": "Intro tekst",
+                    "name": "text",
+                    "type": "textarea",
+                    "instructions": "Vul dit veld met intro tekst.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "maxlength": "",
+                    "rows": 5,
+                    "new_lines": "",
+                    "parent": "field_674c000001"
+                },
+                {
+                    "key": "field_674c000002",
+                    "label": "Uitgelichte afbeelding",
+                    "name": "image",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "34",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "background": "Als achtergrond",
+                        "below": "Onder de titel",
+                        "none": "Niet tonen"
+                    },
+                    "default_value": "background",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "return_format": "value"
+                },
+                {
+                    "key": "field_674c000003",
+                    "label": "Contactpersonen tonen",
+                    "name": "contacts",
+                    "type": "true_false",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "ui": 1,
+                    "default_value": 0,
+                    "message": "Rechts in de header"
+                },
+                {
+                    "key": "field_674c000004",
+                    "label": "Buttons",
+                    "name": "buttons",
+                    "type": "repeater",
+                    "instructions": "Eerste button rood, tweede zwart.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "33",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "table",
+                    "min": 0,
+                    "max": 2,
+                    "button_label": "Button toevoegen",
+                    "collapsed": "",
+                    "sub_fields": [
+                        {
+                            "key": "field_674c000005",
+                            "label": "Link",
+                            "name": "link",
+                            "type": "link",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "array"
+                        }
+                    ]
+                }
+            ]
         }
     ],
     "location": [
@@ -101,5 +197,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1790614504
+    "modified": 1795275670
 }

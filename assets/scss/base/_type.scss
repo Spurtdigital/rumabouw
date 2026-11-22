@@ -22,3 +22,44 @@
     width: 1px;
     word-wrap: normal !important;
 }
+
+// Klein label boven een titel, met het RUMA-beeldmerk
+.eyebrow {
+    gap: 10px;
+    letter-spacing: .04em;
+    &:before {
+        content: '';
+        width: 14px;
+        height: 14px;
+        background: url(../../images/mark.svg) no-repeat center / contain;
+    }
+}
+
+
+// Onderstreepte link met pijl (bijv. "Alle projecten")
+.link-arrow {
+    gap: 24px;
+    padding-bottom: 2px;
+    color: $primary;
+    text-decoration: none;
+    border-bottom: 1px solid $primary;
+    transition: color .2s ease, border-color .2s ease;
+    i {
+        color: $red;
+        transition: transform .3s ease;
+    }
+    &:hover {
+        color: $red;
+        border-color: $red;
+        i {
+            transform: translateX(3px);
+        }
+    }
+
+    // Zonder onderstreping (bijv. "Lees meer", "Routebeschrijving")
+    &--plain {
+        gap: 8px;
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+}

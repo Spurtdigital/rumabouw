@@ -44,8 +44,11 @@ add_action( 'wp_enqueue_scripts', function() {
 		wp_enqueue_script( 'creators-app', CREATORS_VITE_DEV_ORIGIN . '/assets/js/app.js', [ 'creators-vite-client' ], null, true );
 	} else {
 		// Productie: laad de gecompileerde bestanden uit /dist.
-		wp_enqueue_style( 'creators-css', CREATORS_THEME_URI . '/dist/css/app.css', [], null );
-		wp_enqueue_script( 'creators-app', CREATORS_THEME_URI . '/dist/js/app.js', [], null, true );
+		// Versie = bestandsdatum, zodat de browser na een nieuwe build niet de oude cache gebruikt.
+		$css = '/dist/css/app.css';
+		$js  = '/dist/js/app.js';
+		wp_enqueue_style( 'creators-css', CREATORS_THEME_URI . $css, [], (string) @filemtime( CREATORS_THEME_DIR . $css ) );
+		wp_enqueue_script( 'creators-app', CREATORS_THEME_URI . $js, [], (string) @filemtime( CREATORS_THEME_DIR . $js ), true );
 	}
 }, 20 );
 

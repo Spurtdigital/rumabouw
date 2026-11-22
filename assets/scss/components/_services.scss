@@ -1,0 +1,19 @@
+// Dienstkaarten met kop (builder "Wat we ook doen", 404)
+.services {
+    &__eyebrow {
+        margin-bottom: 12px;
+        color: $secondary;
+    }
+
+    &__items {
+        margin-top: 48px;
+    }
+
+    // Als losse sectie op een pagina (404)
+    &--page {
+        padding: 96px 0 104px;
+        @include media-breakpoint-down(lg) {
+            padding: 64px 0 72px;
+        }
+    }
+}
