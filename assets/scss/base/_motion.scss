@@ -1,0 +1,19 @@
+// Hero verbergen tot GSAP start (class .is-motion komt uit inc/scripts.php, alleen met JS).
+// Laadt het script niet, dan wordt de hero na 3 seconden alsnog zichtbaar.
+.is-motion {
+    .home-hero .container,
+    .home-hero__cards,
+    .page-hero .container {
+        visibility: hidden;
+        animation: motion-failsafe 0s linear 3s forwards;
+    }
+}
+
+@keyframes motion-failsafe {
+    to { visibility: visible; }
+}
+
+// Parallax-achtergrond blijft binnen de paginaheader
+.page-hero--background {
+    overflow: clip;
+}

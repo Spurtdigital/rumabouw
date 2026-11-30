@@ -34,6 +34,11 @@ function creators_is_vite_dev() {
 	return $running;
 }
 
+// Vroeg in de head: markeer dat er animaties komen, zodat de hero niet eerst kort flitst (zie base/_motion.scss).
+add_action( 'wp_head', function() {
+	echo "<script>if(matchMedia('(prefers-reduced-motion: no-preference)').matches)document.documentElement.classList.add('is-motion');</script>\n";
+}, 1 );
+
 add_action( 'wp_enqueue_scripts', function() {
 	// Font Awesome (lokaal)
 	wp_enqueue_style( 'creators-fontawesome', CREATORS_THEME_URI . '/assets/fontawesome/css/all.min.css', [], null );

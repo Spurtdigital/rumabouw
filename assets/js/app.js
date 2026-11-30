@@ -8,6 +8,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Fancybox } from "@fancyapps/ui";
+import { animateItems, animateMenu, initAnimations, toggleContent } from "./animations";
 
 window.Swiper = Swiper;
 
@@ -16,6 +17,10 @@ import "../scss/app.scss";
 
 // Fancybox 6
 Fancybox.bind("[data-fancybox]", {});
+
+// Animaties: wacht intern op het lettertype en start dus pas na de rest van dit bestand
+// (sliders, filters en menu staan dan op hun plek)
+initAnimations();
 
 const mq = {
     sm: 576,
@@ -130,6 +135,7 @@ $(document).on("click", ".js-nav-toggle", function (e) {
     e.preventDefault();
     $(this).toggleClass("is-active");
     $("html").toggleClass("lock");
+    if ($("html").hasClass("lock")) animateMenu($(".js-panel-inner .nav-bar__menu > li").toArray());
 });
 
 // Hero-kaarten passend in de schermhoogte: geef de afstand tot onderkant kaarten door aan CSS
@@ -160,8 +166,8 @@ $(window).on("scroll", function () {
 });
 $(window).trigger("scroll");
 
-// Lege paragrafen opruimen
-$("p").each(function () {
+// Lege paragrafen opruimen (niet de foutmelding van het aanvraagformulier, die wordt later gevuld)
+$("p:not(.js-request-error)").each(function () {
     const $this = $(this);
     if ($this.html().replace(/\s|&nbsp;/g, "").length === 0) {
         $this.remove();
@@ -173,21 +179,8 @@ $(document).on("click", ".js-faq-toggle", function (e) {
     e.preventDefault();
     $(this).attr("aria-expanded", $(this).attr("aria-expanded") !== "true");
 
-    const parent = $(this).closest(".js-faq");
-
-    if (parent.hasClass("is-active")) {
-        parent
-            .removeClass("is-active")
-            .find(".js-faq-content")
-            .stop()
-            .slideUp(300);
-    } else {
-        parent
-            .addClass("is-active")
-            .find(".js-faq-content")
-            .stop()
-            .slideDown(300);
-    }
+    const parent = $(this).closest(".js-faq").toggleClass("is-active");
+    toggleContent(parent.find(".js-faq-content")[0], parent.hasClass("is-active"));
 });
 
 // Aanvraagformulier (contact): tabs en stappen
@@ -311,8 +304,9 @@ document.querySelectorAll(".js-filter").forEach((section) => {
             return active === "all" || item.dataset.categories.split(" ").includes(active);
         });
 
+        const visible = matches.slice(0, shown);
         items.forEach((item) => item.classList.add("is-hidden"));
-        matches.slice(0, shown).forEach((item, index) => {
+        visible.forEach((item, index) => {
             item.classList.remove("is-hidden");
             item.classList.toggle("is-large", index < large);
         });
@@ -324,19 +318,22 @@ document.querySelectorAll(".js-filter").forEach((section) => {
         const total = matches.length + (showFeatured ? 1 : 0);
         if (count) count.textContent = `${total} ${total === 1 ? single : plural}`;
         filters.forEach((filter) => filter.classList.toggle("is-active", filter.dataset.filter === active));
+        return visible;
     };
 
     filters.forEach((filter) => {
         filter.addEventListener("click", () => {
             active = filter.dataset.filter;
             shown = limit;
-            render();
+            const visible = render();
+            animateItems(featured && !featured.hidden ? [featured, ...visible] : visible);
         });
     });
 
     more?.addEventListener("click", () => {
+        const previous = shown;
         shown += limit;
-        render();
+        animateItems(render().slice(previous));
     });
 
     render();

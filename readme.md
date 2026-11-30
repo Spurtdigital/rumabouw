@@ -41,6 +41,7 @@ dist/
 | jQuery | 4.x | JS library |
 | Fancybox | 6.x | Lightbox (`data-fancybox`) |
 | Swiper | 14.x | Slider (`data-swiper` of `.js-project-slider` / `.js-builder-slider`) |
+| GSAP | 3.x | Animaties (`assets/js/animations.js`) |
 | Font Awesome | 7 Pro | Icons (lokaal in `assets/fontawesome/`) |
 
 ## Structuur
@@ -48,7 +49,8 @@ dist/
 ```
 ├── assets/
 │   ├── js/
-│   │   └── app.js              # JS entry point (incl. sliders, menu, FAQ)
+│   │   ├── app.js              # JS entry point (incl. sliders, menu, FAQ)
+│   │   └── animations.js       # GSAP: hero, scroll-reveals, parallax
 │   ├── scss/
 │   │   ├── app.scss            # SCSS entry point
 │   │   ├── base/               # reset, type, fonts
